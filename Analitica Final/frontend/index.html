@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Cáncer de Mama</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Diagnóstico Asistido por IA</h1>
+            <p>Análisis de características celulares para detección de cáncer de mama</p>
+        </header>
+
+        <main>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('individual')">Predicción Individual</button>
+                <button class="tab-btn" onclick="switchTab('batch')">Análisis por Lotes (CSV)</button>
+            </div>
+
+            <!-- Sección de Predicción Individual -->
+            <section id="individual-tab" class="tab-content active">
+                <form id="individual-form">
+                    <p class="instruction">Ingrese las 30 características celulares separadas por comas:</p>
+                    <textarea id="features-input" rows="4" placeholder="Ejemplo: 17.99, 10.38, 122.8, 1001.0, 0.1184, 0.2776, 0.3001, 0.1471, 0.2419, 0.07871... (30 valores)"></textarea>
+                    
+                    <button type="submit" class="primary-btn">Analizar Paciente</button>
+                </form>
+                
+                <div id="individual-result" class="result-card hidden">
+                    <h3>Resultado del Diagnóstico</h3>
+                    <div class="result-badge" id="prediction-badge">Benigno</div>
+                    <p>Probabilidad de malignidad: <span id="malignant-prob"></span>%</p>
+                </div>
+            </section>
+
+            <!-- Sección de Análisis por Lotes -->
+            <section id="batch-tab" class="tab-content">
+                <div class="upload-area">
+                    <p>Suba un archivo CSV con múltiples registros.</p>
+                    <p class="small-text">(El archivo no debe contener la columna 'id'. Puede contener 'diagnosis' para evaluar el modelo)</p>
+                    
+                    <input type="file" id="csv-file" accept=".csv" class="file-input">
+                    <label for="csv-file" class="file-label">Seleccionar Archivo CSV</label>
+                    <span id="file-name" class="file-name">Ningún archivo seleccionado</span>
+                    
+                    <button id="batch-submit" class="primary-btn" disabled>Analizar Lote</button>
+                </div>
+                
+                <div id="batch-result" class="result-card hidden">
+                    <h3>Resultados del Lote</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-value" id="total-processed">0</span>
+                            <span class="stat-label">Procesados</span>
+                        </div>
+                        <div class="stat-box warning">
+                            <span class="stat-value" id="total-malignant">0</span>
+                            <span class="stat-label">Malignos</span>
+                        </div>
+                        <div class="stat-box success">
+                            <span class="stat-value" id="total-benign">0</span>
+                            <span class="stat-label">Benignos</span>
+                        </div>
+                    </div>
+                    
+                    <div id="metrics-container" class="hidden">
+                        <h4>Métricas de Evaluación</h4>
+                        <div class="metrics-grid">
+                            <div>Accuracy: <span id="metric-acc"></span></div>
+                            <div>Precision: <span id="metric-prec"></span></div>
+                            <div>Recall: <span id="metric-rec"></span></div>
+                            <div>F1-Score: <span id="metric-f1"></span></div>
+                        </div>
+                        
+                        <div class="confusion-matrix">
+                            <h4>Matriz de Confusión</h4>
+                            <table id="cm-table">
+                                <tr>
+                                    <th></th>
+                                    <th>Pred: Benigno</th>
+                                    <th>Pred: Maligno</th>
+                                </tr>
+                                <tr>
+                                    <th>Real: Benigno</th>
+                                    <td id="cm-tn">0</td>
+                                    <td id="cm-fp">0</td>
+                                </tr>
+                                <tr>
+                                    <th>Real: Maligno</th>
+                                    <td id="cm-fn">0</td>
+                                    <td id="cm-tp">0</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
